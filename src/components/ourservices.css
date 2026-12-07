@@ -1,0 +1,157 @@
+.services-section {
+  padding: 100px 8%;
+  background: #f8f8f8;
+}
+
+
+.services-container {
+  max-width: 1400px;
+  margin: auto;
+}
+
+.service-heading {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.service-heading span {
+  color: #ff5a00;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.service-heading h2 {
+  font-size: 3rem;
+  margin-top: 10px;
+  color: #111;
+}
+
+.service-card {
+  background: white;
+  border: 2px solid #ececec;
+  border-radius: 24px;
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.35s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+}
+
+.service-card.active {
+  border-color: #ff5a00;
+  box-shadow: 0 20px 60px rgba(255, 90, 0, 0.12);
+}
+
+.service-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.service-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.icon-box {
+  width: 80px;
+  height: 80px;
+  background: #f4f4f4;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111;
+  transition: 0.3s;
+}
+
+.service-card.active .icon-box {
+  background: #ff5a00;
+  color: white;
+  transform: rotate(8deg);
+}
+
+.service-left h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111;
+}
+
+.service-number {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #ddd;
+}
+
+.service-content {
+  padding-top: 25px;
+  margin-top: 25px;
+  border-top: 1px solid #eee;
+}
+
+.service-content p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #666;
+  max-width: 800px;
+}
+
+.start-btn {
+  margin-top: 22px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 50px;
+  background: #ff5a00;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.start-btn:hover {
+  background: #e54e00;
+}
+
+@media (max-width: 991px) {
+  .service-left h3 {
+    font-size: 1.3rem;
+  }
+
+  .service-number {
+    font-size: 2rem;
+  }
+
+  .icon-box {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .service-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .service-left {
+    gap: 15px;
+  }
+
+  .service-left h3 {
+    font-size: 1.1rem;
+  }
+
+  .service-number {
+    font-size: 1.5rem;
+  }
+
+  .service-heading h2 {
+    font-size: 2rem;
+  }
+}

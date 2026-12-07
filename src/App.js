@@ -1,24 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+
+import AboutSection from "./components/aboutus";
+import WhyTrustUs from "./components/trust";
+import ServiceSection from "./components/ourservices";
+import ImpactSection from "./components/project";
+import TeamSection from "./components/team";     // naan kudutha team component
+import WorkingProcess from "./components/working";
+import Testimonials from "./components/test";        // naan kudutha feedback component
+import LatestInsights from "./components/latestinghts"; // naan kudutha insights component
+import ProjectInquiry from "./components/projectinquiry";
+import Footer from "./components/contact";                 // naan kudutha footer component
+import TopRated from "./components/toprated";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+    <TopRated/>
+      <AboutSection />
+      <WhyTrustUs />
+      <ServiceSection />
+      <ImpactSection />
+      <TeamSection />
+      <WorkingProcess />
+      <Testimonials />
+      <LatestInsights />
+      <ProjectInquiry />
+      <Footer />
+    </>
   );
 }
 
