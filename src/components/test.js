@@ -29,6 +29,29 @@ const n = reviews.length;
 const AUTOPLAY = true;
 const initials = (s) => s.split(" ").map((w) => w[0]).slice(0, 2).join("");
 
+const Arrow = ({ flip }) => (
+  <svg
+    viewBox="0 0 24 24"
+    width="20"
+    height="20"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    style={flip ? { transform: "scaleX(-1)" } : undefined}
+    aria-hidden="true"
+  >
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+
+const QuoteIcon = () => (
+  <svg viewBox="0 0 32 32" width="44" height="44" fill="currentColor" aria-hidden="true">
+    <path d="M13.2 6C7.6 8.4 4 13 4 19.2V26h9.6v-9.2H9.4c.2-3 1.8-5.2 4.6-6.8L13.2 6Zm14.4 0c-5.6 2.4-9.2 7-9.2 13.2V26H28v-9.2h-4.2c.2-3 1.8-5.2 4.6-6.8L27.6 6Z" />
+  </svg>
+);
+
 function Photo({ item }) {
   const [failed, setFailed] = useState(false);
   return (
@@ -56,6 +79,11 @@ function Card({ item, idx, order, featured, onSelect }) {
     >
       <Photo item={item} />
       <div className="fb-body">
+        {featured && (
+          <span className="fb-qicon">
+            <QuoteIcon />
+          </span>
+        )}
         <span className="fb-stars" aria-label="5 out of 5 stars">★★★★★</span>
         <p className="fb-quote">{item.quote}</p>
         <div className="fb-user">
@@ -95,12 +123,21 @@ export default function Feedback() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="fb-glow fb-g1" />
-      <div className="fb-glow fb-g2" />
+      {/* rich layered background */}
+      <div className="fb-glow fb-g1" aria-hidden="true" />
+      <div className="fb-glow fb-g2" aria-hidden="true" />
+      <div className="fb-glow fb-g3" aria-hidden="true" />
+      <div className="fb-grid" aria-hidden="true" />
+      <div className="fb-sparks" aria-hidden="true" />
+      <div className="fb-mark" aria-hidden="true">“</div>
+      <div className="fb-grain" aria-hidden="true" />
 
       <header className="fb-head">
-        <span className="fb-tag">Client Testimonials</span>
-        <h2>Customer <span>Feedback</span></h2>
+        <span className="fb-tag"><i /> Client testimonials</span>
+        <h2>
+          Customer
+          <span>Feedback</span>
+        </h2>
         <p>Real stories from the people we work with.</p>
       </header>
 
@@ -114,13 +151,13 @@ export default function Feedback() {
       </div>
 
       <div className="fb-controls">
-        <button onClick={() => go(-1)} aria-label="Previous review">←</button>
+        <button onClick={() => go(-1)} aria-label="Previous review"><Arrow flip /></button>
         <div className="fb-dots">
           {reviews.map((r, i) => (
             <button key={r.name} className={active === i ? "on" : ""} onClick={() => setActive(i)} aria-label={`Show review ${i + 1}`} />
           ))}
         </div>
-        <button onClick={() => go(1)} aria-label="Next review">→</button>
+        <button onClick={() => go(1)} aria-label="Next review"><Arrow /></button>
       </div>
 
       <div className="fb-cta">
@@ -128,7 +165,7 @@ export default function Feedback() {
           <h3>Join our growing list of happy clients</h3>
           <p>Let’s build something great together.</p>
         </div>
-        <a href="#contact">Start a Project <span>→</span></a>
+        <a href="#contact">Start a Project <Arrow /></a>
       </div>
     </section>
   );

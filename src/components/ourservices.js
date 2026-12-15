@@ -47,7 +47,7 @@ const services = [
   },
 ];
 
-const ServiceSection = () => {
+const OurServices = () => {
   const [active, setActive] = useState(0);
 
   return (
@@ -56,35 +56,47 @@ const ServiceSection = () => {
 
         <motion.div
           className="service-heading"
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
         >
-          <span>OUR SERVICES</span>
-          <h2>What We Do Best</h2>
+          <span>PREMIUM SOLUTIONS</span>
+          <h2>Crafting Digital Excellence</h2>
+          <p>
+            Powerful technology solutions designed to accelerate growth,
+            improve user experience, and build lasting digital success.
+          </p>
         </motion.div>
-        
 
         {services.map((service, index) => (
           <motion.div
             key={service.id}
+            layout
             className={`service-card ${
               active === index ? "active" : ""
             }`}
             onMouseEnter={() => setActive(index)}
             onClick={() => setActive(index)}
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 60 }}
             whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            whileHover={{ scale: 1.02 }}
             transition={{
               duration: 0.5,
-              delay: index * 0.12,
+              delay: index * 0.1,
             }}
-            layout
           >
             <div className="service-top">
+
               <div className="service-left">
-                <div className="icon-box">{service.icon}</div>
-                <h3>{service.title}</h3>
+                <div className="icon-box">
+                  {service.icon}
+                </div>
+
+                <div>
+                  <h3>{service.title}</h3>
+                </div>
               </div>
 
               <span className="service-number">
@@ -96,7 +108,10 @@ const ServiceSection = () => {
               {active === index && (
                 <motion.div
                   className="service-content"
-                  initial={{ opacity: 0, height: 0 }}
+                  initial={{
+                    opacity: 0,
+                    height: 0,
+                  }}
                   animate={{
                     opacity: 1,
                     height: "auto",
@@ -112,13 +127,13 @@ const ServiceSection = () => {
                   <p>{service.description}</p>
 
                   <motion.button
+                    className="start-btn"
                     whileHover={{
-                      scale: 1.08,
+                      scale: 1.05,
                     }}
                     whileTap={{
-                      scale: 0.96,
+                      scale: 0.95,
                     }}
-                    className="start-btn"
                   >
                     Start Now →
                   </motion.button>
@@ -132,4 +147,4 @@ const ServiceSection = () => {
   );
 };
 
-export default ServiceSection;
+export default OurServices;

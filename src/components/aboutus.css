@@ -1,90 +1,154 @@
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* ==========================
+   ABOUT SECTION
+========================== */
 
 .about{
   position:relative;
-  background:#050505;
-  color:#fff;
-  padding:100px 6%;
+  width:100%;
+  min-height:100vh;
+  padding:140px 7%;
   overflow:hidden;
+  isolation:isolate;
+  font-family:'DM Sans',sans-serif;
+
+  background:
+  radial-gradient(circle at top left,
+  rgba(255,181,95,.15),
+  transparent 35%),
+
+  radial-gradient(circle at bottom right,
+  rgba(94,70,255,.12),
+  transparent 40%),
+
+  linear-gradient(
+  135deg,
+  #030303 0%,
+  #090d1a 40%,
+  #111827 70%,
+  #040404 100%);
 }
 
 .about::before{
-  content:"";
+  content:'';
   position:absolute;
+  top:-250px;
+  left:-200px;
   width:500px;
   height:500px;
-  background:#ff5e00;
-  filter:blur(220px);
-  opacity:.12;
-  top:0;
-  left:0;
+  border-radius:50%;
+  background:rgba(255,181,95,.08);
+  filter:blur(120px);
+  z-index:-1;
 }
 
 .about::after{
-  content:"";
+  content:'';
   position:absolute;
+  right:-250px;
+  bottom:-250px;
   width:600px;
   height:600px;
-  background:#ff8347;
-  filter:blur(250px);
-  opacity:.08;
-  bottom:-250px;
-  right:-150px;
+  border-radius:50%;
+  background:rgba(92,76,255,.08);
+  filter:blur(140px);
+  z-index:-1;
 }
 
+/* ==========================
+   WRAPPER
+========================== */
+
 .about-wrapper{
-  display:grid;
-  grid-template-columns:1fr 1fr 420px;
-  gap:40px;
-  max-width:1600px;
+  width:100%;
+  max-width:1450px;
   margin:auto;
+
+  display:grid;
+  grid-template-columns:1fr 1fr;
+
+  gap:90px;
   align-items:center;
 }
 
-
+/* ==========================
+   IMAGE SECTION
+========================== */
 
 .image-section{
   position:relative;
+  min-height:700px;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
 }
 
 .image-section::before{
-  content:"";
+  content:'';
   position:absolute;
-  right:-60px;
-  top:-60px;
-  width:280px;
-  height:280px;
-  background:#ff5e00;
-  border-radius:50%;
-  opacity:.15;
-  filter:blur(120px);
+
+  width:85%;
+  height:90%;
+
+  border:1px solid rgba(255,181,95,.3);
+
+  border-radius:42% 42% 20px 20px;
+
+  transform:rotate(-6deg);
+}
+
+.image-section::after{
+  content:'';
+  position:absolute;
+
+  width:75%;
+  height:80%;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  border-radius:42% 42% 20px 20px;
+
+  transform:rotate(6deg);
 }
 
 .founder-main-image{
-  width:100%;
-  height:760px;
+  position:relative;
+  z-index:2;
+
+  width:80%;
+  height:620px;
+
   object-fit:cover;
-  border-radius:40px;
+  object-position:center top;
+
+  border-radius:42% 42% 20px 20px;
+
+  border:1px solid rgba(255,255,255,.08);
 
   box-shadow:
-  0 40px 80px rgba(0,0,0,.35);
+  0 40px 120px rgba(0,0,0,.6),
+  0 0 60px rgba(255,181,95,.1);
 
-  transition:.7s ease;
+  transition:.6s ease;
 }
 
 .image-section:hover .founder-main-image{
-  transform:scale(1.05);
+  transform:translateY(-10px) scale(1.03);
 }
+
+/* ==========================
+   FOUNDER INFO
+========================== */
 
 .founder-info{
   position:absolute;
-  left:25px;
-  right:25px;
-  bottom:25px;
+
+  bottom:40px;
+  left:0;
+
+  z-index:10;
 
   display:flex;
   align-items:center;
@@ -92,267 +156,350 @@
 
   padding:18px 22px;
 
-  background:rgba(10,10,10,.75);
+  border-radius:18px;
 
-  backdrop-filter:blur(30px);
+  background:
+  rgba(15,18,24,.86);
 
-  border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(25px);
 
-  border-radius:22px;
+  border:1px solid rgba(255,255,255,.1);
 
   box-shadow:
-  0 20px 60px rgba(0,0,0,.35);
+  0 20px 40px rgba(0,0,0,.45);
 }
 
 .founder-info img{
-  width:65px;
-  height:65px;
+  width:55px;
+  height:55px;
+
   border-radius:50%;
   object-fit:cover;
-  border:2px solid rgba(255,255,255,.15);
+
+  border:2px solid #ffb55f;
 }
 
 .founder-label{
-  display:block;
-  color:#ff8f60;
-  font-size:11px;
+  color:#ffb55f;
+  font-size:10px;
   letter-spacing:2px;
-  font-weight:700;
-  margin-bottom:4px;
+  font-weight:800;
 }
 
 .founder-details h4{
-  font-size:22px;
-  margin-bottom:4px;
-  color:#fff;
+  margin:0;
+  color:white;
 }
 
 .founder-details p{
-  font-size:13px;
-  color:#c8c8c8;
+  margin:0;
+  color:#9ea5b5;
+  font-size:12px;
 }
 
-/* CONTENT */
+/* ==========================
+   CONTENT
+========================== */
+
+.content-section{
+  position:relative;
+}
 
 .tag{
   display:inline-block;
-  color:#ff783f;
-  letter-spacing:2px;
-  font-weight:600;
+  margin-bottom:25px;
+
+  color:#ffb55f;
+
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:4px;
 }
 
 .modern-title{
-  font-size:clamp(34px,2.8vw,52px);
-  line-height:1.2;
-  margin:25px 0;
-  font-weight:800;
-  letter-spacing:-1px;
+  margin:0 0 30px;
+
+  color:white;
+
+  font-family:'Playfair Display',serif;
+
+  font-size:clamp(52px,5vw,86px);
+
+  font-weight:600;
+
+  line-height:1.08;
+
+  letter-spacing:-2px;
 }
 
-.modern-title span{
-  display:block;
-}
-
-.modern-title .orange{
-  background:linear-gradient(
-  90deg,
-  #ff6b00,
-  #ffb370
-  );
+.orange{
+  background:
+  linear-gradient(
+  135deg,
+  #ffe3bc,
+  #ffb55f,
+  #ff8c3e);
 
   -webkit-background-clip:text;
   -webkit-text-fill-color:transparent;
 }
 
-.content-section p{
-  font-size:18px;
-  line-height:1.9;
-  color:#b9b9b9;
+.content-section > p{
+  max-width:620px;
+
+  color:#b0b8c5;
+
+  font-size:16px;
+
+  line-height:2;
 }
 
+/* ==========================
+   EXPERIENCE CARD
+========================== */
 
 .experience{
   position:relative;
-  overflow:hidden;
 
-  margin-top:50px;
+  margin-top:45px;
 
-  width:fit-content;
+  display:inline-flex;
+  flex-direction:column;
 
   padding:35px 45px;
 
-  border-radius:30px;
+  min-width:320px;
+
+  border-radius:24px;
 
   background:
   linear-gradient(
   135deg,
-  #ff5e00,
-  #ff8c57
-  );
+  rgba(255,181,95,.18),
+  rgba(255,255,255,.03));
+
+  border:2px solid
+  rgba(255,181,95,.30);
+
+  overflow:hidden;
+
+  backdrop-filter:blur(20px);
 
   box-shadow:
-  0 20px 60px rgba(255,94,0,.35);
-
-  cursor:pointer;
+  0 20px 50px rgba(0,0,0,.3);
 }
 
 .experience::before{
-  content:"";
+  content:'';
+
   position:absolute;
 
-  width:140px;
-  height:140px;
-
-  right:-50px;
-  top:-50px;
-
-  border-radius:50%;
+  width:180px;
+  height:180px;
 
   background:
-  rgba(255,255,255,.15);
+  radial-gradient(
+  circle,
+  rgba(255,181,95,.25),
+  transparent);
+
+  top:-70px;
+  right:-70px;
+
+  border-radius:50%;
 }
 
 .experience h2{
-  font-size:5rem;
+  margin:0;
+
+  color:white;
+
+  font-size:90px;
+
+  font-family:'Playfair Display',serif;
+
+  line-height:1;
+
+  text-shadow:
+  0 0 30px rgba(255,181,95,.3);
 }
 
 .experience span{
-  font-weight:600;
+  margin-top:10px;
+
+  font-size:13px;
+
+  color:#ffe3bc;
+
+  letter-spacing:3px;
+
+  font-weight:700;
 }
 
+/* ==========================
+   MISSION / VISION CARDS
+========================== */
 
 .cards-section{
-  display:flex;
-  flex-direction:column;
-  gap:30px;
+  grid-column:1/-1;
+
+  display:grid;
+  grid-template-columns:1fr 1fr;
+
+  gap:28px;
+
+  margin-top:15px;
 }
 
 .card{
   position:relative;
 
+  padding:42px;
+
   overflow:hidden;
 
-  padding:55px 35px;
+  border-radius:24px;
 
-  border-radius:30px;
-
-  transition:.4s ease;
-
-  backdrop-filter:blur(20px);
-}
-
-.card:hover{
-  transform:translateY(-12px);
-
-  box-shadow:
-  0 30px 80px rgba(0,0,0,.25);
-}
-
-.mission{
   background:
   linear-gradient(
   145deg,
-  #ff5e00,
-  #ff8148
-  );
-}
+  rgba(255,255,255,.08),
+  rgba(255,255,255,.02));
 
-.vision{
-  background:
-  rgba(255,255,255,.04);
-
-  border:
-  1px solid rgba(255,255,255,.08);
-}
-
-.icon-box{
-  position:absolute;
-
-  top:25px;
-  right:25px;
-
-  width:65px;
-  height:65px;
-
-  border-radius:18px;
-
-  background:
-  rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.08);
 
   backdrop-filter:blur(20px);
 
-  border:
-  1px solid rgba(255,255,255,.12);
+  transition:.4s ease;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+
+  border-color:
+  rgba(255,181,95,.3);
+
+  box-shadow:
+  0 20px 60px rgba(0,0,0,.35);
+}
+
+.card::before{
+  content:'';
+
+  position:absolute;
+
+  width:220px;
+  height:220px;
+
+  border-radius:50%;
+
+  background:
+  rgba(255,181,95,.12);
+
+  top:-120px;
+  right:-120px;
+
+  filter:blur(40px);
+}
+
+.icon-box{
+  width:60px;
+  height:60px;
 
   display:flex;
   align-items:center;
   justify-content:center;
 
-  font-size:26px;
-  color:#fff;
+  border-radius:18px;
+
+  color:#ffb55f;
+
+  font-size:24px;
+
+  background:
+  rgba(255,181,95,.12);
+
+  border:1px solid
+  rgba(255,181,95,.3);
+
+  margin-bottom:22px;
 }
 
 .card h3{
+  margin-bottom:15px;
+
+  color:white;
+
   font-size:30px;
-  margin-bottom:20px;
+
+  font-family:
+  'Playfair Display',
+  serif;
 }
 
 .card p{
-  line-height:1.8;
-  color:#ececec;
+  color:#b0b8c5;
+  line-height:1.9;
 }
 
+/* ==========================
+   RESPONSIVE
+========================== */
 
-
-@media(max-width:1400px){
+@media(max-width:1000px){
 
   .about-wrapper{
-    grid-template-columns:1fr;
+    gap:60px;
   }
 
-  .cards-section{
-    flex-direction:row;
-  }
-
-  .card{
-    flex:1;
+  .founder-main-image{
+    height:530px;
   }
 }
 
 @media(max-width:768px){
 
   .about{
-    padding:70px 5%;
+    padding:90px 6%;
   }
 
-  .founder-main-image{
-    height:500px;
-  }
-
-  .founder-info{
-    left:15px;
-    right:15px;
-    bottom:15px;
-    padding:14px;
-  }
-
-  .founder-details h4{
-    font-size:18px;
-  }
-
-  .modern-title{
-    font-size:32px;
-  }
-
-  .content-section p{
-    font-size:16px;
+  .about-wrapper{
+    grid-template-columns:1fr;
   }
 
   .cards-section{
-    flex-direction:column;
+    grid-template-columns:1fr;
+  }
+
+  .founder-main-image{
+    height:460px;
+    width:85%;
+  }
+
+  .modern-title{
+    font-size:48px;
   }
 
   .experience h2{
-    font-size:3rem;
+    font-size:70px;
+  }
+}
+
+@media(max-width:480px){
+
+  .modern-title{
+    font-size:38px;
+  }
+
+  .founder-main-image{
+    height:380px;
+  }
+
+  .experience{
+    min-width:100%;
+  }
+
+  .experience h2{
+    font-size:60px;
   }
 }

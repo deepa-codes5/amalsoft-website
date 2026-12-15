@@ -1,12 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { FaCog, FaPenNib, FaCube, FaRocket, FaChartLine, FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import "./working.css";
-import {
-  FaCog,
-  FaPenNib,
-  FaCube,
-  FaRocket,
-  FaChartLine,
-} from "react-icons/fa";
 
 const processData = [
   {
@@ -41,102 +36,132 @@ const processData = [
   },
 ];
 
+const total = processData.length;
+const ease = [0.22, 1, 0.36, 1];
+
 function WorkingProcess() {
-  const [active, setActive] = useState(1);
+  const [active, setActive] = useState(0);
+
+  const handleNext = () => setActive((prev) => (prev + 1) % total);
+  const handlePrev = () => setActive((prev) => (prev - 1 + total) % total);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "ArrowRight") setActive((p) => (p + 1) % total);
+      if (e.key === "ArrowLeft") setActive((p) => (p - 1 + total) % total);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const fade = (delay = 0, x = 0) => ({
+    initial: { opacity: 0, y: 36, x, filter: "blur(8px)" },
+    whileInView: { opacity: 1, y: 0, x: 0, filter: "blur(0px)" },
+    viewport: { once: true, margin: "-80px" },
+    transition: { duration: 0.8, delay, ease },
+  });
 
   return (
-    <section className="process-section">
-      <div className="process-wrapper">
-        <div className="process-content">
-          <span className="process-tag">
-            ● {"{07}"} WORKING PROCESS
-          </span>
+    <section className="wp-section" id="process">
+      <div className="wp-orb wp-orb--gold" aria-hidden="true" />
+      <div className="wp-orb wp-orb--teal" aria-hidden="true" />
+      <div className="wp-grid" aria-hidden="true" />
 
-          <h2>
+      <div className="wp-wrapper">
+        {/* LEFT CONTENT */}
+        <div className="wp-content">
+          <motion.span className="wp-tag" {...fade(0)}>
+            <i /> Working process
+          </motion.span>
+
+          <motion.h2 {...fade(0.1)}>
             Our Working
-            <br />
-            Process
-          </h2>
+            <em>Process</em>
+          </motion.h2>
 
-          <p>
-            We begin by listening, gaining a deep understanding
-            of your goals, audience and challenges through
-            research and conversation.
-          </p>
+          <motion.p className="wp-lead" {...fade(0.2)}>
+            We begin by listening, gaining a deep understanding of your goals,
+            audience and challenges through research and conversation.
+          </motion.p>
+
+          <motion.ol className="wp-steps" {...fade(0.3)}>
+            <span
+              className="wp-steps-fill"
+              style={{ height: `${(active / (total - 1)) * 100}%` }}
+              aria-hidden="true"
+            />
+            {processData.map((item, i) => (
+              <li key={item.number}>
+                <button
+                  type="button"
+                  className={`wp-step ${i === active ? "on" : ""} ${i < active ? "done" : ""}`}
+                  onClick={() => setActive(i)}
+                  aria-current={i === active ? "step" : undefined}
+                >
+                  <b>{item.number}</b>
+                  <span>{item.title}</span>
+                </button>
+              </li>
+            ))}
+          </motion.ol>
         </div>
 
-        <div className="process-slider">
-          <div className="cards-wrapper">
-
+        {/* RIGHT SLIDER */}
+        <motion.div className="wp-slider" {...fade(0.15, 60)}>
+          <div className="wp-cards">
             {processData.map((item, index) => {
               let position = "hidden";
-
-              if (index === active) {
-                position = "center";
-              } else if (
-                index ===
-                (active - 1 + processData.length) %
-                  processData.length
-              ) {
-                position = "left";
-              } else if (
-                index ===
-                (active + 1) %
-                  processData.length
-              ) {
-                position = "right";
-              }
+              if (index === active) position = "center";
+              else if (index === (active - 1 + total) % total) position = "left";
+              else if (index === (active + 1) % total) position = "right";
 
               return (
-                <div
-                  key={index}
-                  className={`process-card ${position}`}
+                <button
+                  type="button"
+                  key={item.number}
+                  className={`wp-card ${position}`}
                   onClick={() => setActive(index)}
+                  aria-label={`View ${item.title}`}
+                  aria-current={index === active ? "step" : undefined}
+                  tabIndex={position === "hidden" ? -1 : 0}
                 >
-                  <div className="number-cap">
-                    {item.number}
-                  </div>
+                  <span className="wp-ghost" aria-hidden="true">{item.number}</span>
+                  <span className="wp-step-label">Step {item.number}</span>
 
-                  <div className="process-icon">
-                    {item.icon}
-                  </div>
+                  <span className="wp-icon">{item.icon}</span>
 
                   <h3>{item.title}</h3>
-
-                  <div className="divider"></div>
-
+                  <span className="wp-divider" />
                   <p>{item.desc}</p>
-                </div>
+                </button>
               );
             })}
           </div>
 
-          <div className="process-nav">
-            <button
-              onClick={() =>
-                setActive(
-                  active === 0
-                    ? processData.length - 1
-                    : active - 1
-                )
-              }
-            >
-              ←
+          <div className="wp-nav">
+            <button type="button" onClick={handlePrev} aria-label="Previous process">
+              <FaArrowLeft />
             </button>
 
-            <button
-              onClick={() =>
-                setActive(
-                  active === processData.length - 1
-                    ? 0
-                    : active + 1
-                )
-              }
-            >
-              →
+            <div className="wp-dots" role="tablist" aria-label="Process steps">
+              {processData.map((item, i) => (
+                <button
+                  key={item.number}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === active}
+                  aria-label={`Step ${item.number}`}
+                  className={i === active ? "on" : ""}
+                  onClick={() => setActive(i)}
+                />
+              ))}
+            </div>
+
+            <button type="button" onClick={handleNext} aria-label="Next process">
+              <FaArrowRight />
             </button>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

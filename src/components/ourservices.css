@@ -1,49 +1,114 @@
-.services-section {
-  padding: 100px 8%;
-  background: #f8f8f8;
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
+.services-section {
+  background: #050505;
+  padding: 120px 8%;
+  color: #fff;
+  overflow: hidden;
+  position: relative;
+}
+
+.services-section::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: rgba(212, 175, 55, 0.08);
+  border-radius: 50%;
+  top: -250px;
+  right: -150px;
+  filter: blur(120px);
+}
 
 .services-container {
   max-width: 1400px;
   margin: auto;
+  position: relative;
+  z-index: 1;
 }
 
 .service-heading {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 80px;
 }
 
 .service-heading span {
-  color: #ff5a00;
+  color: #d4af37;
+  letter-spacing: 4px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 2px;
+  font-family: "Outfit", sans-serif;
 }
 
 .service-heading h2 {
-  font-size: 3rem;
-  margin-top: 10px;
-  color: #111;
+  margin-top: 15px;
+  font-size: 4rem;
+  font-weight: 700;
+  color: white;
+  font-family: "Cormorant Garamond", serif;
+}
+
+.service-heading p {
+  margin: 20px auto 0;
+  max-width: 700px;
+  color: #b9b9b9;
+  line-height: 1.8;
+  font-family: "Outfit", sans-serif;
 }
 
 .service-card {
-  background: white;
-  border: 2px solid #ececec;
-  border-radius: 24px;
-  padding: 28px 32px;
-  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 32px;
+  border-radius: 28px;
+  margin-bottom: 24px;
   cursor: pointer;
+  position: relative;
   overflow: hidden;
-  transition: all 0.35s ease;
+  transition: all 0.4s ease;
 }
 
-.service-card:hover {
-  transform: translateY(-5px);
+.service-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5px;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    #d4af37,
+    #f6d97a
+  );
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: 0.5s;
+}
+
+.service-card:hover::before,
+.service-card.active::before {
+  transform: scaleY(1);
 }
 
 .service-card.active {
-  border-color: #ff5a00;
-  box-shadow: 0 20px 60px rgba(255, 90, 0, 0.12);
+  border-color: #d4af37;
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.08),
+    rgba(255, 255, 255, 0.03)
+  );
+}
+
+.service-card:hover {
+  border-color: #d4af37;
+  box-shadow: 0 20px 60px rgba(212, 175, 55, 0.15);
 }
 
 .service-top {
@@ -55,103 +120,115 @@
 .service-left {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
 .icon-box {
-  width: 80px;
-  height: 80px;
-  background: #f4f4f4;
-  border-radius: 20px;
+  width: 75px;
+  height: 75px;
+  border-radius: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #111;
-  transition: 0.3s;
+  color: #d4af37;
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.18),
+    rgba(212, 175, 55, 0.05)
+  );
+  transition: 0.4s ease;
 }
 
-.service-card.active .icon-box {
-  background: #ff5a00;
-  color: white;
-  transform: rotate(8deg);
+.service-card:hover .icon-box {
+  transform: rotate(-8deg) scale(1.08);
 }
 
 .service-left h3 {
-  font-size: 2rem;
-  font-weight: 700;
-  color: #111;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: white;
+  font-family: "Outfit", sans-serif;
 }
 
 .service-number {
-  font-size: 3rem;
+  font-size: 4.5rem;
+  color: rgba(255, 255, 255, 0.06);
+  font-family: "Cormorant Garamond", serif;
   font-weight: 700;
-  color: #ddd;
+  line-height: 1;
 }
 
 .service-content {
   padding-top: 25px;
   margin-top: 25px;
-  border-top: 1px solid #eee;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .service-content p {
-  font-size: 1.05rem;
-  line-height: 1.8;
-  color: #666;
-  max-width: 800px;
+  color: #bdbdbd;
+  line-height: 1.9;
+  font-size: 1rem;
+  max-width: 900px;
+  font-family: "Outfit", sans-serif;
 }
 
 .start-btn {
-  margin-top: 22px;
-  padding: 14px 28px;
+  margin-top: 24px;
+  padding: 14px 32px;
   border: none;
   border-radius: 50px;
-  background: #ff5a00;
-  color: white;
+  background: linear-gradient(
+    135deg,
+    #d4af37,
+    #f5d777
+  );
+  color: #000;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+  font-family: "Outfit", sans-serif;
+  transition: 0.3s ease;
 }
 
 .start-btn:hover {
-  background: #e54e00;
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.35);
 }
 
-@media (max-width: 991px) {
-  .service-left h3 {
-    font-size: 1.3rem;
+@media (max-width: 992px) {
+  .service-heading h2 {
+    font-size: 3rem;
   }
 
   .service-number {
-    font-size: 2rem;
-  }
-
-  .icon-box {
-    width: 60px;
-    height: 60px;
+    font-size: 3rem;
   }
 }
 
 @media (max-width: 768px) {
+  .services-section {
+    padding: 80px 20px;
+  }
+
   .service-top {
     flex-direction: column;
     align-items: flex-start;
     gap: 15px;
   }
 
-  .service-left {
-    gap: 15px;
+  .service-heading h2 {
+    font-size: 2.5rem;
+  }
+
+  .service-number {
+    font-size: 2.5rem;
+  }
+
+  .icon-box {
+    width: 60px;
+    height: 60px;
   }
 
   .service-left h3 {
     font-size: 1.1rem;
-  }
-
-  .service-number {
-    font-size: 1.5rem;
-  }
-
-  .service-heading h2 {
-    font-size: 2rem;
   }
 }
