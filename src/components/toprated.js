@@ -249,7 +249,7 @@ function TopRated() {
           <div className="as-arch">
             <div className="as-arch-inner">
               <span>AMAL SOFT SOLUTIONS</span>
-              <strong>32<em>+</em></strong>
+              <strong ref={numRef}>{projects}<em>+</em></strong>
               <p>PROJECTS DELIVERED</p>
               <div className="as-arch-line" />
               <small>CREATING DIGITAL IMPACT</small>
@@ -331,7 +331,7 @@ function TopRated() {
         </a>
 
         <div className="as-footer-bottom">
-         
+
           <p>© Amal Soft Solutions. All rights reserved.</p>
 
           <nav>
